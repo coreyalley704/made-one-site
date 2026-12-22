@@ -105,6 +105,8 @@ section{padding:clamp(64px,9vw,120px) 0;position:relative}
 .video .script{font-size:2.6rem;display:block;margin-bottom:-.1em}
 .video p{color:var(--soft);margin-bottom:12px}
 @media(max-width:880px){.video .wrap{grid-template-columns:1fr}.vframe{transform:none}}
+.vframe.has-video{aspect-ratio:auto}
+.vframe video{display:block;border:10px solid var(--card);box-sizing:border-box;box-shadow:0 22px 44px -18px rgba(43,36,34,.38);width:100%;height:auto;aspect-ratio:640/428;background:#000;object-fit:cover}
 /* story */
 .story .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,7vw,100px);align-items:center}
 .story .ph{transform:rotate(-2deg);max-width:430px;aspect-ratio:auto}
@@ -505,16 +507,16 @@ nav .btn{min-height:44px;padding:0 22px;margin-left:12px}
 </section>
 <svg class="edge" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 18 C120 8 260 16 380 6 S600 4 720 12 S940 16 1060 6 S1160 8 1200 12 V18 Z" fill="currentColor"/></svg><section class="video" id="video" style="padding-bottom:0">
   <div class="wrap">
-    <!-- VIDEO SLOT: when PC records his 30-second welcome, replace the figure + button inside .vframe with a YouTube/Vimeo iframe. The still is PC at the lectern, Dec 13 2026 (0C5A7294). -->
-    <div class="vframe">
-      <figure class="ph frame"><img src="images/profile/pc-lectern-wide.jpg" alt="" style="object-position:50% 30%" /></figure>
-      <button type="button" class="play" aria-label="Play a welcome video from Pastor PC"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
-      <span class="cap">Hear from Pastor PC</span>
+    <div class="vframe has-video">
+      <video controls preload="metadata" playsinline poster="video/welcome-poster.jpg" width="640" height="428" aria-label="A welcome video from Pastor PC">
+        <source src="video/welcome.mp4" type="video/mp4" />
+        Your browser can't play this video. <a href="video/welcome.mp4">Download it here.</a>
+      </video>
     </div>
     <div>
       <span class="script">a word from</span>
       <h2>Pastor <em>PC.</em></h2>
-      <p>Thirty seconds on what I want for your wedding day, and for the marriage that comes after it.</p>
+      <p>A short word on what I want for your wedding day, and for the marriage that comes after it.</p>
     </div>
   </div>
 </section><section class="about" id="about">
@@ -798,7 +800,6 @@ nav .btn{min-height:44px;padding:0 22px;margin-left:12px}
   document.addEventListener('click',(e)=>{
     const ad=e.target.closest('[data-addon]'); if(ad){const f=document.getElementById('f-addons'), t=document.getElementById('f-type'), v=ad.dataset.addon; if(v==='Vow renewal'){t.value='A vow renewal';} else if(f && !f.value.includes(v)){f.value=f.value?f.value+', '+v:v; f.dispatchEvent(new Event('input',{bubbles:true}));} say(v+' added to your note below.');}
     const a=e.target.closest('a[href="#book"]'); if(a){e.preventDefault();say('Your Calendly booking link goes here once it is set up.');}
-    if(e.target.closest('.play'))say('Your 30-second welcome video goes here once you record it.');
   });
   // TRAVEL CALCULATOR: Made One charges a flat 76 cents per mile.
   const IRS_RATE=0.76, FREE_MILES=30;
